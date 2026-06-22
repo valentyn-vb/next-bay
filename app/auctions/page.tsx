@@ -1,5 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { getAuctions } from "@/lib/api/auctionsService";
 import Link from "next/link";
 
@@ -7,24 +13,24 @@ export default async function AuctionsOverview() {
   const { data, meta } = await getAuctions();
 
   return (
-    <div>
-      <ul>
-        {data.map(({ id, title, description }) => (
-          <Card key={id}>
-            <CardTitle>{title}</CardTitle>;
-            <CardContent>{description}</CardContent>
-            <CardAction>
-              <Button
-                nativeButton={false}
-                render={<Link href={`auctions/${id}`}></Link>}
-              >
-                Go to details
-              </Button>
-            </CardAction>
-          </Card>
-        ))}
-        <li></li>
-      </ul>
-    </div>
+    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {data.map(({ id, title, description }) => (
+        <Card key={id}>
+          <CardHeader>
+            <CardTitle>{title}</CardTitle>
+          </CardHeader>
+          <CardContent>{description}</CardContent>
+          <CardAction>
+            <Button
+              nativeButton={false}
+              render={<Link href={`auctions/${id}`}></Link>}
+            >
+              Go to details
+            </Button>
+          </CardAction>
+        </Card>
+      ))}
+      <li></li>
+    </ul>
   );
 }

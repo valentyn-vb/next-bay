@@ -1,8 +1,8 @@
+import { Navigation } from "@/components/ui/navigation";
+import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import { Navigation } from "@/components/ui/navigation";
-import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -42,7 +42,7 @@ export default function RootLayout({
         <header className="border-b border-border px-6 py-3">
           <Navigation />
         </header>
-        {children}
+        <main className="p-4">{children}</main>
       </body>
     </html>
   );
