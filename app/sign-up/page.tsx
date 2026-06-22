@@ -9,8 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 
@@ -49,14 +54,15 @@ export default function SignUp() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
+        <form id="sign-up-form" onSubmit={handleSubmit(onSubmit)}>
+          <FieldGroup>
+            <Field data-invalid={!!errors.email}>
+              <FieldLabel htmlFor="email">Email</FieldLabel>
               <Input
                 id="email"
                 type="email"
                 placeholder="m@example.com"
+                aria-invalid={!!errors.email}
                 {...register("email", {
                   required: "Email is required",
                   pattern: {
@@ -65,20 +71,14 @@ export default function SignUp() {
                   },
                 })}
               />
-            </div>
-            <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-                {/* <a
-                  href="#"
-                  className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                >
-                  Forgot your password?
-                </a> */}
-              </div>
+              <FieldError errors={[errors.email]} />
+            </Field>
+            <Field data-invalid={!!errors.password}>
+              <FieldLabel htmlFor="password">Password</FieldLabel>
               <Input
                 id="password"
                 type="password"
+                aria-invalid={!!errors.password}
                 {...register("password", {
                   required: "Password is required",
                   minLength: {
@@ -87,12 +87,14 @@ export default function SignUp() {
                   },
                 })}
               />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="repeat-password">Repeat Password</Label>
+              <FieldError errors={[errors.password]} />
+            </Field>
+            <Field data-invalid={!!errors.confirmPassword}>
+              <FieldLabel htmlFor="repeat-password">Repeat Password</FieldLabel>
               <Input
                 id="repeat-password"
                 type="password"
+                aria-invalid={!!errors.confirmPassword}
                 {...register("confirmPassword", {
                   required: "Password is required",
                   validate: (value) => {
@@ -102,13 +104,14 @@ export default function SignUp() {
                   },
                 })}
               />
-            </div>
-          </div>
+              <FieldError errors={[errors.confirmPassword]} />
+            </Field>
+          </FieldGroup>
         </form>
       </CardContent>
       <CardFooter className="flex-col gap-2">
-        <Button type="submit" className="w-full">
-          Login
+        <Button type="submit" form="sign-up-form" className="w-full">
+          Create account
         </Button>
       </CardFooter>
     </Card>
