@@ -25,7 +25,7 @@ async function getErrorMessage(res: Response, fallback: string) {
 export async function getAuctions() {
   const res = await fetch(`${BASE_URL}/auctions`);
   if (!res.ok) {
-    throw new Error(await getErrorMessage(res, `Failed to load auctions`));
+    throw new Error(`Failed to load auctions`);
   }
   return res.json() as Promise<AuctionsResponse>;
 }
