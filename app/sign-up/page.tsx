@@ -16,7 +16,9 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { registerUser } from "@/lib/auth/registerAction";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 type FormValues = {
@@ -33,8 +35,15 @@ export default function SignUp() {
     getValues,
   } = useForm<FormValues>();
 
-  function onSubmit(data: FormValues) {
-    console.log("🚀 ~ onSubmit ~ data:", data);
+  const router = useRouter();
+
+  async function onSubmit(data: FormValues) {
+    await registerUser({
+      username: data.email,
+      password: data.password,
+    });
+
+    router.push("/auctions");
   }
   return (
     <Card className="w-full max-w-sm">
