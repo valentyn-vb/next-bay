@@ -1,12 +1,10 @@
+import { AuctionsResponse } from "@/types/auction";
+
 const BASE_URL = process.env.DARKBAY_API_URL;
 
 export async function getAuctions() {
-  try {
-    const res = await fetch(`${BASE_URL}/auctions`);
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
+  const res = await fetch(`${BASE_URL}/auctions`);
+  return res.json() as Promise<AuctionsResponse>;
 }
 
 export async function getAuctionById(id: string) {
