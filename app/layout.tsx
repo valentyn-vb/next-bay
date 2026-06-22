@@ -1,7 +1,9 @@
-import { Navigation } from "@/components/ui/navigation";
+import { Navigation } from "@/components/navigation";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -39,8 +41,20 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col">
-        <header className="border-b border-border px-6 py-3">
+        <header className="flex justify-between border-b border-border px-6 py-3">
           <Navigation />
+          <div className="flex gap-1">
+            <Button nativeButton={false} render={<Link href={"/sign-up"} />}>
+              Sign up
+            </Button>
+            <Button
+              nativeButton={false}
+              variant="outline"
+              render={<Link href={"sign-in"} />}
+            >
+              Sign in
+            </Button>
+          </div>
         </header>
         <main className="p-4">{children}</main>
       </body>
