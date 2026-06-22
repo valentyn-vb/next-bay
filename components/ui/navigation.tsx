@@ -31,7 +31,10 @@ export function Navigation() {
           <NavigationMenuItem key={href}>
             <NavigationMenuLink
               render={<Link href={href} />}
-              className={cn(navigationMenuTriggerStyle())}
+              className={cn(
+                navigationMenuTriggerStyle(),
+                "data-[active]:bg-muted data-[active]:font-semibold data-[active]:text-foreground",
+              )}
               active={isActive(pathname, href)}
             >
               {label}
