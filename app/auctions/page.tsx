@@ -14,7 +14,10 @@ export default async function AuctionsOverview() {
             <CardTitle>{title}</CardTitle>;
             <CardContent>{description}</CardContent>
             <CardAction>
-              <Button render={<Link href={`auctions/${id}`}></Link>}>
+              <Button
+                nativeButton={false}
+                render={<Link href={`auctions/${id}`}></Link>}
+              >
                 Go to details
               </Button>
             </CardAction>
