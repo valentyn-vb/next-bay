@@ -19,8 +19,6 @@ export async function getErrorMessage(res: Response, fallback: string) {
   return fallback;
 }
 
-// export function fetchAPI;
-
 export interface ApiError {
   message: string | string[];
   error?: string;

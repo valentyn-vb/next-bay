@@ -2,10 +2,8 @@
 
 import { RegisterPayload } from "@/types/auth";
 import { cookies } from "next/headers";
-import { BASE_URL } from "../const";
-import { getErrorMessage } from "../utils";
-
-const JWT_KEY = "JWT";
+import { BASE_URL, JWT_KEY } from "../const";
+import { getErrorMessage } from "../utils/utils";
 
 export async function logIn(payload: RegisterPayload) {
   const res = await fetch(`${BASE_URL}/auth/login`, {

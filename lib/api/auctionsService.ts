@@ -1,6 +1,6 @@
 import { Auction, AuctionsResponse } from "@/types/auction";
 import { BASE_URL } from "../const";
-import { getErrorMessage } from "../utils";
+import { getErrorMessage } from "../utils/utils";
 
 export async function getAuctions() {
   const res = await fetch(`${BASE_URL}/auctions`);
