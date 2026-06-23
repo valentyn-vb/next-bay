@@ -43,7 +43,7 @@ export default function SignUp() {
       password: data.password,
     });
 
-    router.push("/auctions");
+    router.push("/sign-in");
   }
   return (
     <Card className="w-full max-w-sm">
@@ -58,7 +58,7 @@ export default function SignUp() {
             variant="link"
             render={<Link href={"/sign-in"}></Link>}
           >
-            Sign in
+            Sign up
           </Button>
         </CardAction>
       </CardHeader>

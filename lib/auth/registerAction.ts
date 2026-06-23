@@ -1,9 +1,10 @@
+"use server";
+
 import { RegisterPayload } from "@/types/auth";
 import { BASE_URL } from "../const";
 import { getErrorMessage } from "../utils";
 
 export async function registerUser(payload: RegisterPayload) {
-  console.log("🚀 ~ registerUser ~ BASE_URL:", BASE_URL);
   const res = await fetch(`${BASE_URL}/auth/register`, {
     method: "POST",
     headers: {
