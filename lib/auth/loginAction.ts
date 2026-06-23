@@ -2,6 +2,7 @@
 
 import { RegisterPayload } from "@/types/auth";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { BASE_URL, JWT_KEY, USER_KEY } from "../const";
 
 export async function logIn(payload: RegisterPayload): Promise<void> {
@@ -31,6 +32,8 @@ export async function logIn(payload: RegisterPayload): Promise<void> {
     sameSite: "lax",
     path: "/",
   });
+
+  redirect("/auctions");
 }
 
 export interface LoginResponse {
