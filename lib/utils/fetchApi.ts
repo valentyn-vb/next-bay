@@ -1,13 +1,15 @@
 import { cookies } from "next/headers";
-import { JWT_KEY } from "../const";
+import { BASE_URL, JWT_KEY } from "../const";
 
-export async function fetchAPI(url: string, options: RequestInit) {
+export async function fetchAPI(path: string, options: RequestInit = {}) {
   const cookiesStore = await cookies();
-  const token = cookiesStore.get(JWT_KEY);
-  if (token) {
-    options.headers = {
-      Authorization: `Bearer ${token}`,
-    };
-  }
-  fetch(url, options);
+  const token = cookiesStore.get(JWT_KEY)?.value;
+
+  return fetch(`${BASE_URL}${path}`, {
+    ...options,
+    headers: {
+      ...options.headers,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
 }
