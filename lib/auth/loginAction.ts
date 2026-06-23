@@ -30,7 +30,6 @@ export async function logIn(payload: RegisterPayload) {
     sameSite: "lax",
     path: "/",
   });
-  return "Logged in successfully";
 }
 
 export interface LoginResponse {

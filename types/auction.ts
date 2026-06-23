@@ -23,3 +23,10 @@ export interface AuctionsResponse {
   data: Auction[];
   meta: AuctionsMeta;
 }
+
+export interface CreateAuctionPayload {
+  title: string;
+  description: string;
+  startingPrice: number;
+  endDate?: string;
+}

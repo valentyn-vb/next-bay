@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/navigation";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
 import { logOut } from "@/lib/auth/logoutAction";
 import { getLoggedInUserEmail } from "@/lib/auth/session";
 import { cn } from "@/lib/utils/utils";
@@ -69,7 +70,7 @@ export default async function RootLayout({
             </div>
           )}
         </header>
-        <main className="p-4">{children}</main>
+        <main className="p-4">{children}</main> <Toaster />
       </body>
     </html>
   );

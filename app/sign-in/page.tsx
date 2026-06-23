@@ -20,6 +20,7 @@ import { logIn } from "@/lib/auth/loginAction";
 import { Link } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 export default function Signin() {
   const {
@@ -38,10 +39,11 @@ export default function Signin() {
         password: data.password,
       });
     } catch (error) {
-      alert(error);
+      toast.error(error as string);
+      return;
     }
 
-    router.push("/sign-in");
+    router.push("/auctions");
   }
   return (
     <Card className="w-full max-w-sm">
