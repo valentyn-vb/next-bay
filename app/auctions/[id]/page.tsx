@@ -10,6 +10,7 @@ import OffersList from "@/components/ui/offers-list";
 import { Separator } from "@/components/ui/separator";
 import { getAuctionById } from "@/lib/api/auctionsService";
 import Link from "next/link";
+import CreateBidDialog from "../../../components/create-bid-dialog";
 
 export default async function AuctionDetails({
   params,
@@ -19,14 +20,17 @@ export default async function AuctionDetails({
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-      <Button
-        nativeButton={false}
-        variant="ghost"
-        className="w-fit"
-        render={<Link href="/auctions" />}
-      >
-        ← Back to auctions
-      </Button>
+      <div className="flex justify-between">
+        <Button
+          nativeButton={false}
+          variant="ghost"
+          className="w-fit"
+          render={<Link href="/auctions" />}
+        >
+          ← Back to auctions
+        </Button>
+        <CreateBidDialog auctionId={id} />
+      </div>
 
       <Card>
         <CardHeader>

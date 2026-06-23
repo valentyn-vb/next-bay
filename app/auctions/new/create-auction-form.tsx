@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { createAuction } from "@/lib/api/createAuctionAction";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -20,11 +19,9 @@ export default function CreateAuctionForm() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>();
 
-  const router = useRouter();
-
   async function onSubmit(data: FormValues) {
     try {
-      const auction = await createAuction({
+      await createAuction({
         ...data,
         endDate: data.endDate
           ? new Date(data.endDate).toISOString()

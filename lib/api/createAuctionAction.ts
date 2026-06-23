@@ -1,6 +1,7 @@
 "use server";
 
 import { Auction, CreateAuctionPayload } from "@/types/auction";
+import { redirect } from "next/navigation";
 import { fetchAPI } from "../utils/fetchApi";
 
 export async function createAuction(
@@ -16,8 +17,8 @@ export async function createAuction(
 
   const data = await res.json();
   if (!res.ok) {
-    throw new Error(data.message);
+    throw new Error(data?.message);
   }
 
-  return data as Auction;
+  redirect("/auctions");
 }

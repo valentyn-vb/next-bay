@@ -6,3 +6,7 @@ export interface Offer {
   price: number;
   auctionId: string;
 }
+
+export interface OfferPayload {
+  price: number;
+}
