@@ -2,7 +2,7 @@
 
 import { RegisterPayload } from "@/types/auth";
 import { cookies } from "next/headers";
-import { BASE_URL, JWT_KEY } from "../const";
+import { BASE_URL, JWT_KEY, USER_KEY } from "../const";
 import { getErrorMessage } from "../utils/utils";
 
 export async function logIn(payload: RegisterPayload) {
@@ -19,15 +19,20 @@ export async function logIn(payload: RegisterPayload) {
   }
   const cookiesStore = await cookies();
   const jsonRes = (await res.json()) as LoginResponse;
-  cookiesStore.set(JWT_KEY, jsonRes.access_token);
-  return Promise<"Logged in successfully">;
+  cookiesStore.set(JWT_KEY, jsonRes.access_token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+  });
+  cookiesStore.set(USER_KEY, payload.username, {
+    httpOnly: false,
+    sameSite: "lax",
+    path: "/",
+  });
+  return "Logged in successfully";
 }
 
-export async function logOut() {
-  const cookiesStore = await cookies();
-  cookiesStore.delete(JWT_KEY);
-}
-
-interface LoginResponse {
+export interface LoginResponse {
   access_token: string;
 }
