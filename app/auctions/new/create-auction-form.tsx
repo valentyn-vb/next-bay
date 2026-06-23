@@ -30,11 +30,10 @@ export default function CreateAuctionForm() {
           ? new Date(data.endDate).toISOString()
           : undefined,
       });
+
       router.push(`/auctions/${auction.id}`);
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Something went wrong";
-      toast.error(message);
+      toast.error((error as Error).message);
     }
   }
 

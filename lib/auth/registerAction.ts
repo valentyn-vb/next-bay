@@ -2,9 +2,8 @@
 
 import { RegisterPayload } from "@/types/auth";
 import { BASE_URL } from "../const";
-import { getErrorMessage } from "../utils/utils";
 
-export async function registerUser(payload: RegisterPayload) {
+export async function registerUser(payload: RegisterPayload): Promise<void> {
   const res = await fetch(`${BASE_URL}/auth/register`, {
     method: "POST",
     headers: {
@@ -13,9 +12,8 @@ export async function registerUser(payload: RegisterPayload) {
     body: JSON.stringify(payload),
   });
 
+  const data = await res.json();
   if (!res.ok) {
-    throw new Error(await getErrorMessage(res, "Unable to register this user"));
+    throw new Error(data.message);
   }
-
-  return res.json();
 }

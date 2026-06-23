@@ -3,9 +3,8 @@
 import { RegisterPayload } from "@/types/auth";
 import { cookies } from "next/headers";
 import { BASE_URL, JWT_KEY, USER_KEY } from "../const";
-import { getErrorMessage } from "../utils/utils";
 
-export async function logIn(payload: RegisterPayload) {
+export async function logIn(payload: RegisterPayload): Promise<void> {
   const res = await fetch(`${BASE_URL}/auth/login`, {
     method: "POST",
     headers: {
@@ -14,12 +13,14 @@ export async function logIn(payload: RegisterPayload) {
     body: JSON.stringify(payload),
   });
 
+  const data = await res.json();
   if (!res.ok) {
-    throw new Error(await getErrorMessage(res, "Unable to sign in this user"));
+    throw new Error(data.message);
   }
+
   const cookiesStore = await cookies();
-  const jsonRes = (await res.json()) as LoginResponse;
-  cookiesStore.set(JWT_KEY, jsonRes.access_token, {
+  const { access_token } = data as LoginResponse;
+  cookiesStore.set(JWT_KEY, access_token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

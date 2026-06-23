@@ -17,8 +17,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { logIn } from "@/lib/auth/loginAction";
-import { Link } from "lucide-react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -27,10 +26,7 @@ export default function Signin() {
     register,
     handleSubmit,
     formState: { errors },
-    getValues,
   } = useForm<FormValues>();
-
-  const router = useRouter();
 
   async function onSubmit(data: FormValues) {
     try {
@@ -39,11 +35,8 @@ export default function Signin() {
         password: data.password,
       });
     } catch (error) {
-      toast.error(error as string);
-      return;
+      toast.error((error as Error).message);
     }
-
-    router.push("/auctions");
   }
   return (
     <Card className="w-full max-w-sm">
@@ -63,7 +56,7 @@ export default function Signin() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <form id="sign-up-form" onSubmit={handleSubmit(onSubmit)}>
+        <form id="sign-in-form" onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup>
             <Field data-invalid={!!errors.email}>
               <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -96,8 +89,8 @@ export default function Signin() {
         </form>
       </CardContent>
       <CardFooter className="flex-col gap-2">
-        <Button type="submit" form="sign-up-form" className="w-full">
-          Create account
+        <Button type="submit" form="sign-in-form" className="w-full">
+          Sign in
         </Button>
       </CardFooter>
     </Card>

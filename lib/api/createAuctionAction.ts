@@ -2,9 +2,10 @@
 
 import { Auction, CreateAuctionPayload } from "@/types/auction";
 import { fetchAPI } from "../utils/fetchApi";
-import { getErrorMessage } from "../utils/utils";
 
-export async function createAuction(payload: CreateAuctionPayload) {
+export async function createAuction(
+  payload: CreateAuctionPayload,
+): Promise<Auction> {
   const res = await fetchAPI("/auctions", {
     method: "POST",
     headers: {
@@ -13,9 +14,10 @@ export async function createAuction(payload: CreateAuctionPayload) {
     body: JSON.stringify(payload),
   });
 
+  const data = await res.json();
   if (!res.ok) {
-    throw new Error(await getErrorMessage(res, "Unable to create auction"));
+    throw new Error(data.message);
   }
 
-  return res.json() as Promise<Auction>;
+  return data as Auction;
 }

@@ -20,6 +20,7 @@ import { registerUser } from "@/lib/auth/registerAction";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 type FormValues = {
   email: string;
@@ -38,12 +39,16 @@ export default function SignUp() {
   const router = useRouter();
 
   async function onSubmit(data: FormValues) {
-    await registerUser({
-      username: data.email,
-      password: data.password,
-    });
+    try {
+      await registerUser({
+        username: data.email,
+        password: data.password,
+      });
 
-    router.push("/sign-in");
+      router.push("/sign-in");
+    } catch (error) {
+      toast.error((error as Error).message);
+    }
   }
   return (
     <Card className="w-full max-w-sm">

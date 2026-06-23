@@ -1,21 +1,20 @@
 import { Auction, AuctionsResponse } from "@/types/auction";
 import { BASE_URL } from "../const";
-import { getErrorMessage } from "../utils/utils";
 
 export async function getAuctions() {
   const res = await fetch(`${BASE_URL}/auctions`);
+  const data = await res.json();
   if (!res.ok) {
-    throw new Error(`Failed to load auctions`);
+    throw new Error(data.message);
   }
-  return res.json() as Promise<AuctionsResponse>;
+  return data as AuctionsResponse;
 }
 
 export async function getAuctionById(id: string) {
   const res = await fetch(`${BASE_URL}/auctions/${id}`);
+  const data = await res.json();
   if (!res.ok) {
-    throw new Error(
-      await getErrorMessage(res, `Failed to load auction "${id}"`),
-    );
+    throw new Error(data.message);
   }
-  return res.json() as Promise<Auction>;
+  return data as Auction;
 }
