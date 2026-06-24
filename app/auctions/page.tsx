@@ -1,3 +1,4 @@
+import PaginationBar from "@/components/pagination-bar";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -8,10 +9,17 @@ import {
 } from "@/components/ui/card";
 import { getAuctions } from "@/lib/api/auctionsService";
 import { getLoggedInUserEmail } from "@/lib/auth/session";
+import { AuctionQuery } from "@/types/auction";
 import Link from "next/link";
 
-export default async function AuctionsOverview() {
-  const { data } = await getAuctions();
+export default async function AuctionsOverview({
+  searchParams,
+}: {
+  searchParams: Promise<AuctionQuery>;
+}) {
+  const params = await searchParams;
+
+  const { data, meta } = await getAuctions();
   const isLoggedIn = await getLoggedInUserEmail();
   return (
     <>
@@ -32,24 +40,27 @@ export default async function AuctionsOverview() {
             : " Sign in to create the first one."}
         </p>
       ) : (
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map(({ id, title, description }) => (
-            <Card key={id}>
-              <CardHeader>
-                <CardTitle>{title}</CardTitle>
-              </CardHeader>
-              <CardContent>{description}</CardContent>
-              <CardAction>
-                <Button
-                  nativeButton={false}
-                  render={<Link href={`auctions/${id}`}></Link>}
-                >
-                  Go to details
-                </Button>
-              </CardAction>
-            </Card>
-          ))}
-        </ul>
+        <>
+          <PaginationBar meta={meta} params={params} />
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {data.map(({ id, title, description }) => (
+              <Card key={id}>
+                <CardHeader>
+                  <CardTitle>{title}</CardTitle>
+                </CardHeader>
+                <CardContent>{description}</CardContent>
+                <CardAction>
+                  <Button
+                    nativeButton={false}
+                    render={<Link href={`auctions/${id}`}></Link>}
+                  >
+                    Go to details
+                  </Button>
+                </CardAction>
+              </Card>
+            ))}
+          </ul>
+        </>
       )}
     </>
   );
