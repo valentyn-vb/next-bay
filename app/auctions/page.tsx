@@ -9,18 +9,18 @@ import {
 } from "@/components/ui/card";
 import { getAuctions } from "@/lib/api/auctionsService";
 import { getLoggedInUserEmail } from "@/lib/auth/session";
-import { AuctionQuery } from "@/types/auction";
+import { AuctionSearchParams } from "@/types/auction";
 import Link from "next/link";
 
 export default async function AuctionsOverview({
   searchParams,
 }: {
-  searchParams: Promise<AuctionQuery>;
+  searchParams: Promise<AuctionSearchParams>;
 }) {
   const params = await searchParams;
-
-  const { data, meta } = await getAuctions();
+  const { data, meta } = await getAuctions(params);
   const isLoggedIn = await getLoggedInUserEmail();
+
   return (
     <>
       <div className="mb-6 text-right">
@@ -41,8 +41,8 @@ export default async function AuctionsOverview({
         </p>
       ) : (
         <>
-          <PaginationBar meta={meta} params={params} />
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <PaginationBar meta={meta} />
+          <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {data.map(({ id, title, description }) => (
               <Card key={id}>
                 <CardHeader>

@@ -31,6 +31,11 @@ export interface CreateAuctionPayload {
   endDate?: string;
 }
 
+export type AuctionSearchParams = {
+  page?: string;
+  limit?: string;
+};
+
 export type AuctionQuery = {
   page: number;
   limit: number;

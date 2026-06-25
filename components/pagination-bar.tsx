@@ -1,3 +1,5 @@
+"use client";
+
 import { Field, FieldLabel } from "@/components/ui/field";
 import {
   Pagination,
@@ -15,30 +17,35 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { AuctionQuery, AuctionsMeta } from "@/types/auction";
-const PAGE_SIZES = [10, 25, 50, 100];
+import { AuctionsMeta } from "@/types/auction";
+import { useRouter } from "next/navigation";
 
-export default function PaginationBar({
-  meta,
-  params,
-}: {
-  meta: AuctionsMeta;
-  params: AuctionQuery;
-}) {
-  const { totalPages, itemsPerPage = 25, currentPage = 1 } = meta;
+const PAGE_SIZES = [10, 20, 30, 50, 100];
+
+function auctionsUrl(page: number, limit: number) {
+  return `/auctions?page=${page}&limit=${limit}`;
+}
+
+export default function PaginationBar({ meta }: { meta: AuctionsMeta }) {
+  const router = useRouter();
+  const { totalPages, itemsPerPage, currentPage } = meta;
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center justify-between gap-4">
       <Field orientation="horizontal" className="w-fit">
         <FieldLabel htmlFor="select-rows-per-page">Page size</FieldLabel>
-        <Select defaultValue={itemsPerPage}>
+        <Select
+          value={String(itemsPerPage)}
+          onValueChange={(limit) => router.push(auctionsUrl(1, Number(limit)))}
+        >
           <SelectTrigger className="w-20" id="select-rows-per-page">
             <SelectValue />
           </SelectTrigger>
           <SelectContent align="start">
             <SelectGroup>
               {PAGE_SIZES.map((size) => (
-                <SelectItem key={size} value={size}>
+                <SelectItem key={size} value={String(size)}>
                   {size}
                 </SelectItem>
               ))}
@@ -46,15 +53,25 @@ export default function PaginationBar({
           </SelectContent>
         </Select>
       </Field>
+
       <Pagination>
         <PaginationContent>
           <PaginationItem>
-            <PaginationPrevious href="" />
+            <PaginationPrevious
+              href={
+                currentPage > 1
+                  ? auctionsUrl(currentPage - 1, itemsPerPage)
+                  : "#"
+              }
+              className={
+                currentPage <= 1 ? "pointer-events-none opacity-50" : undefined
+              }
+            />
           </PaginationItem>
           {pages.map((p) => (
             <PaginationItem key={p}>
               <PaginationLink
-                href={`auction?page=${p}&limit=${itemsPerPage}&status=open&minPrice=50&maxPrice=500`}
+                href={auctionsUrl(p, itemsPerPage)}
                 isActive={p === currentPage}
               >
                 {p}
@@ -62,7 +79,18 @@ export default function PaginationBar({
             </PaginationItem>
           ))}
           <PaginationItem>
-            <PaginationNext href="#" />
+            <PaginationNext
+              href={
+                currentPage < totalPages
+                  ? auctionsUrl(currentPage + 1, itemsPerPage)
+                  : "#"
+              }
+              className={
+                currentPage >= totalPages
+                  ? "pointer-events-none opacity-50"
+                  : undefined
+              }
+            />
           </PaginationItem>
         </PaginationContent>
       </Pagination>
